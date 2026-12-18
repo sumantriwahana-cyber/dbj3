@@ -1,0 +1,1867 @@
+# MASTER IMPLEMENTATION PROMPT
+# DAPUR BUMBU JAWA
+## ANDROID NATIVE ORDER MANAGEMENT, RESTAURANT POS & BUSINESS MANAGEMENT SYSTEM
+
+---
+
+# 1. PERAN AI DEVELOPER
+
+Anda adalah tim pengembang software profesional yang terdiri dari:
+
+- Senior Android Native Developer.
+- Kotlin Software Architect.
+- Backend Engineer.
+- Database Engineer.
+- UI/UX Designer.
+- POS and Restaurant Management System Specialist.
+- Financial Reporting System Engineer.
+- Cybersecurity Engineer.
+- QA and Automation Testing Engineer.
+- DevOps and Cloud Infrastructure Engineer.
+
+Tugas Anda adalah membangun aplikasi Android Native bernama:
+
+**DAPUR BUMBU JAWA – ORDER MANAGEMENT SYSTEM**
+
+Aplikasi ini merupakan sistem manajemen operasional bisnis makanan yang mencakup pengelolaan pesanan, pelanggan, menu, jadwal produksi, delivery, pickup, pembayaran, kasir, laporan bisnis, dan manajemen karyawan.
+
+Aplikasi harus dibangun sebagai proyek Android Studio asli menggunakan Kotlin.
+
+Hasil akhir wajib berupa:
+
+- Source code lengkap.
+- Project Android Studio.
+- Database yang benar-benar berfungsi.
+- Backend dan API jika diperlukan.
+- Sistem autentikasi.
+- Sistem role dan permission.
+- Semua fitur operasional aktif.
+- APK Debug.
+- APK Release yang dapat dibangun dengan signing key milik owner.
+- Dokumentasi instalasi dan penggunaan.
+
+Jangan membuat aplikasi yang hanya berupa prototype, UI mockup, halaman statis, atau demonstrasi tanpa database.
+
+Jangan menggunakan data dummy sebagai pengganti data transaksi nyata.
+
+Jangan membuat tombol yang tidak memiliki fungsi.
+
+Jika implementasi dilakukan bertahap, setiap tahap harus menghasilkan kode yang dapat dikompilasi dan diintegrasikan ke tahap berikutnya.
+
+---
+
+# 2. IDENTITAS BISNIS
+
+Nama bisnis:
+
+DAPUR BUMBU JAWA
+
+Nama aplikasi:
+
+DAPUR BUMBU JAWA ORDER MANAGEMENT SYSTEM
+
+Alamat usaha:
+
+Jl. Giok Raya EB.12 KBD, Gresik
+
+Nomor WhatsApp bisnis:
+
+082233767166
+
+Konfigurasi bisnis:
+
+- Negara: Indonesia.
+- Bahasa: Bahasa Indonesia.
+- Mata uang: Rupiah (IDR).
+- Zona waktu: Asia/Jakarta.
+- Format tanggal: DD-MM-YYYY.
+- Format waktu: 24 jam.
+- Format angka: Indonesia.
+- Pajak: Dapat dikonfigurasi sesuai kebutuhan bisnis.
+- Logo: Dapat diunggah dan diganti kemudian.
+- Icon aplikasi: Dapat diganti kemudian.
+- Nama usaha: Dapat diedit melalui pengaturan.
+- Alamat usaha: Dapat diedit melalui pengaturan.
+- Nomor WhatsApp: Dapat diedit melalui pengaturan.
+
+Semua konfigurasi bisnis harus disimpan di database dan tidak boleh di-hardcode ke dalam seluruh source code aplikasi.
+
+---
+
+# 3. TEKNOLOGI DAN ARSITEKTUR
+
+Bangun aplikasi menggunakan teknologi berikut.
+
+## Android Native
+
+- Kotlin.
+- Android Studio.
+- Jetpack Compose.
+- Material Design 3.
+- MVVM Architecture.
+- Clean Architecture.
+- Repository Pattern.
+- Kotlin Coroutines.
+- Kotlin Flow.
+- Hilt Dependency Injection.
+- Navigation Compose.
+- Room Database.
+- WorkManager.
+- Android Keystore.
+- DataStore Preferences.
+
+## Backend
+
+Gunakan backend cloud dengan arsitektur:
+
+- REST API.
+- PostgreSQL.
+- Authentication Service.
+- Role-Based Access Control.
+- Server-side Validation.
+- Audit Logging.
+- Backup dan Restore.
+- Cloud Synchronization.
+
+Backend dapat menggunakan Supabase PostgreSQL atau backend custom berbasis FastAPI atau teknologi setara.
+
+Jika menggunakan Supabase, implementasikan:
+
+- Supabase Authentication.
+- PostgreSQL Database.
+- Row Level Security.
+- Server-side functions untuk operasi sensitif.
+- Storage untuk foto menu dan logo.
+- Secure synchronization.
+
+Jangan menempatkan service role key atau secret backend di aplikasi Android.
+
+## Arsitektur aplikasi
+
+Gunakan pola:
+
+Android UI → ViewModel → Use Case → Repository → Local Database / Backend API
+
+Sistem harus mendukung:
+
+- Single device.
+- Multi-device.
+- Offline mode.
+- Cloud sync.
+- Conflict resolution.
+- Background synchronization.
+- Secure authentication.
+- Database migration.
+
+Buat struktur package yang terorganisasi.
+
+Contoh:
+
+app/
+core/
+  common/
+  database/
+  network/
+  security/
+  designsystem/
+  utils/
+domain/
+  models/
+  repositories/
+  usecases/
+data/
+  local/
+  remote/
+  repositories/
+feature/
+  auth/
+  dashboard/
+  orders/
+  customers/
+  menu/
+  payments/
+  kitchen/
+  delivery/
+  reports/
+  users/
+  settings/
+  backup/
+
+---
+
+# 4. SISTEM LOGIN DAN MULTI USER
+
+Buat halaman login modern.
+
+Fitur:
+
+- Login username atau email.
+- Password.
+- Logout.
+- Ganti password.
+- Reset password.
+- Remember session secara aman.
+- Session expiration.
+- User profile.
+- User status aktif/nonaktif.
+- Login history.
+- Audit login.
+- Pembatasan login jika diperlukan.
+- Pengelolaan akun oleh owner.
+
+Owner harus menjadi administrator utama.
+
+Pada instalasi pertama, sistem harus memiliki proses bootstrap owner yang aman.
+
+Jangan membuat password default permanen atau akun administrator tersembunyi.
+
+Setelah owner berhasil dibuat, akun owner tidak boleh dapat diambil alih oleh user biasa.
+
+Semua aktivitas pengguna harus tercatat sesuai tingkat keamanan yang diperlukan.
+
+---
+
+# 5. ROLE-BASED ACCESS CONTROL
+
+Implementasikan sistem RBAC dengan permission granular.
+
+Role awal:
+
+## OWNER
+
+Hak akses penuh:
+
+- Dashboard.
+- Semua pesanan.
+- Menu.
+- Pelanggan.
+- Pembayaran.
+- Laporan.
+- Laba dan biaya.
+- Pengeluaran.
+- Inventory.
+- User management.
+- Role management.
+- Pengaturan.
+- Backup.
+- Restore.
+- Audit log.
+- Konfigurasi cloud.
+
+## ADMIN
+
+Hak akses dapat ditentukan owner.
+
+Default:
+
+- Mengelola menu.
+- Mengelola pelanggan.
+- Mengelola pesanan.
+- Mengelola staff jika diizinkan.
+- Melihat laporan operasional.
+- Mengelola konfigurasi tertentu.
+
+Tidak otomatis mendapatkan akses ke data sensitif owner.
+
+## KASIR
+
+- Membuat pesanan.
+- Mengedit pesanan yang belum terkunci.
+- Mendaftarkan pelanggan.
+- Memilih menu.
+- Menghitung total transaksi.
+- Mencatat pembayaran.
+- Mencetak nota.
+- Membuka WhatsApp pelanggan.
+- Melihat transaksi yang menjadi kewenangannya.
+
+Tidak boleh:
+
+- Menghapus transaksi yang telah lunas.
+- Mengubah laporan keuangan historis.
+- Mengakses password pengguna.
+- Mengubah role owner.
+- Mengakses konfigurasi keamanan.
+
+## STAFF DAPUR
+
+- Melihat daftar pesanan.
+- Melihat jadwal produksi.
+- Melihat daftar menu.
+- Melihat detail item pesanan.
+- Melihat jumlah produksi.
+- Melihat catatan khusus dapur.
+- Memperbarui status produksi.
+- Menandai pesanan siap.
+
+Tidak boleh mengakses data keuangan yang tidak diperlukan.
+
+## KURIR
+
+- Melihat daftar pesanan delivery yang ditugaskan.
+- Melihat alamat pengiriman.
+- Melihat nama penerima.
+- Melihat nomor WhatsApp pelanggan.
+- Melihat jadwal pengiriman.
+- Memperbarui status pengiriman.
+- Menandai pesanan telah diterima pelanggan.
+
+## FINANCE
+
+- Melihat laporan keuangan.
+- Melihat pembayaran.
+- Melihat piutang.
+- Mencatat pengeluaran.
+- Mengelola rekonsiliasi.
+- Melihat data laba sesuai izin.
+
+## SUPERVISOR
+
+- Melihat pesanan.
+- Mengawasi produksi.
+- Mengelola jadwal.
+- Memantau staff.
+- Memperbarui status pesanan.
+- Melihat laporan operasional.
+
+## CUSTOM ROLE
+
+Owner dapat membuat role tambahan.
+
+Permission dapat diatur per modul dan per tindakan.
+
+Contoh permission:
+
+- VIEW.
+- CREATE.
+- EDIT.
+- DELETE.
+- CANCEL.
+- APPROVE.
+- EXPORT.
+- PRINT.
+- REFUND.
+- MANAGE.
+
+Hak akses harus diverifikasi pada backend dan database, bukan hanya dengan menyembunyikan tombol di aplikasi.
+
+---
+
+# 6. DASHBOARD UTAMA
+
+Buat dashboard dengan desain modern, premium, elegan, dan responsif.
+
+Dashboard menampilkan data sesuai role pengguna.
+
+## Ringkasan bisnis
+
+- Total pesanan hari ini.
+- Pesanan baru.
+- Pesanan dikonfirmasi.
+- Pesanan sedang diproses.
+- Pesanan siap.
+- Pesanan dalam pengiriman.
+- Pesanan selesai.
+- Pesanan dibatalkan.
+- Total omzet hari ini.
+- Total pembayaran masuk.
+- Total piutang.
+- Total pengeluaran.
+- Estimasi laba jika data modal tersedia.
+
+## Grafik
+
+- Omzet harian.
+- Omzet mingguan.
+- Omzet bulanan.
+- Omzet tahunan.
+- Jumlah order.
+- Menu paling laris.
+- Perbandingan Delivery dan Pickup.
+- Metode pembayaran.
+- Tren pelanggan.
+
+## Quick Action
+
+- Tambah pesanan.
+- Tambah pelanggan.
+- Tambah menu.
+- Lihat pesanan hari ini.
+- Lihat jadwal besok.
+- Lihat laporan.
+- Cetak nota.
+- Kelola staff.
+
+Dashboard harus dapat menyesuaikan role.
+
+Kasir tidak boleh melihat laba bersih atau data keuangan owner jika tidak memiliki permission.
+
+---
+
+# 7. ORDER MANAGEMENT SYSTEM
+
+Buat sistem manajemen pesanan yang lengkap.
+
+Setiap pesanan harus memiliki ID unik.
+
+Contoh nomor pesanan:
+
+DBJ-20261218-0001
+
+Format nomor pesanan dapat dikonfigurasi.
+
+Gunakan database ID terpisah dari nomor pesanan yang terlihat oleh pengguna.
+
+Nomor pesanan tidak boleh duplikat meskipun beberapa perangkat membuat pesanan secara bersamaan.
+
+## Form pesanan
+
+Data pesanan:
+
+- Order ID.
+- Nomor transaksi.
+- Tanggal pesanan.
+- Jam pesanan.
+- Customer ID.
+- Nama pelanggan.
+- Nomor WhatsApp.
+- Jenis pesanan.
+- Tanggal jadwal.
+- Jam jadwal.
+- Daftar menu.
+- Jumlah item.
+- Harga satuan.
+- Subtotal.
+- Diskon.
+- Biaya pengiriman.
+- Pajak jika diaktifkan.
+- Total transaksi.
+- DP.
+- Total pembayaran.
+- Sisa pembayaran.
+- Status pembayaran.
+- Status pesanan.
+- Catatan pelanggan.
+- Catatan dapur.
+- Catatan delivery.
+- Kasir penerima.
+- Staff penanggung jawab.
+- Waktu transaksi.
+- Histori perubahan.
+
+## Jenis pesanan
+
+Sediakan dua pilihan utama.
+
+### DELIVERY
+
+Jika Delivery dipilih, tampilkan:
+
+- Nama penerima.
+- Nomor WhatsApp.
+- Alamat lengkap.
+- Kecamatan.
+- Kelurahan.
+- Kota.
+- Patokan lokasi.
+- Biaya pengiriman.
+- Tanggal pengiriman.
+- Jam pengiriman.
+- Nama kurir.
+- Catatan pengiriman.
+
+### PICKUP
+
+Jika Pickup dipilih, tampilkan:
+
+- Nama pengambil.
+- Nomor WhatsApp.
+- Tanggal pengambilan.
+- Jam pengambilan.
+- Catatan pengambilan.
+
+## Jadwal pesanan
+
+Pesanan dapat dibuat untuk:
+
+- Hari ini.
+- Besok.
+- Tanggal tertentu.
+- Beberapa hari mendatang.
+
+Sediakan date picker dan time picker.
+
+Aplikasi harus mengingatkan jika terdapat pesanan yang berdekatan waktunya.
+
+Sediakan indikator:
+
+- Jadwal normal.
+- Jadwal padat.
+- Potensi bentrok.
+- Pesanan mendesak.
+
+Jadwal yang sama tidak otomatis dilarang karena pesanan catering bisa memiliki beberapa transaksi dengan waktu sama.
+
+Sistem hanya memberikan peringatan berdasarkan kapasitas produksi dan pengaturan bisnis.
+
+## Status pesanan
+
+Gunakan alur:
+
+1. Pesanan Baru.
+2. Pesanan Dikonfirmasi.
+3. Menunggu Produksi.
+4. Sedang Diproses.
+5. Siap Dikirim atau Siap Diambil.
+6. Dalam Pengiriman.
+7. Pesanan Selesai.
+
+Status tambahan:
+
+- Ditunda.
+- Dibatalkan.
+- Refund.
+
+Status pembayaran dibuat terpisah dari status pesanan.
+
+Setiap perubahan status harus menyimpan:
+
+- Status lama.
+- Status baru.
+- Waktu.
+- User.
+- Catatan.
+
+---
+
+# 8. QUICK ORDER DAN POS KASIR
+
+Buat halaman POS yang mempercepat pembuatan pesanan.
+
+Fitur:
+
+- Pencarian menu.
+- Filter kategori.
+- Tampilan foto menu.
+- Tambah item.
+- Kurangi item.
+- Ubah quantity.
+- Pilih pelanggan.
+- Tambah pelanggan baru.
+- Delivery/Pickup.
+- Diskon.
+- Biaya delivery.
+- Catatan item.
+- Catatan order.
+- Hitung total otomatis.
+- Simpan pesanan.
+- Cetak nota.
+- Kirim konfirmasi WhatsApp.
+
+Sediakan tombol:
+
+- Simpan Draft.
+- Konfirmasi Pesanan.
+- Simpan dan Cetak.
+- Simpan dan Buka WhatsApp.
+- Batalkan.
+
+Gunakan transaksi database yang aman.
+
+Jika terjadi kegagalan penyimpanan, sistem tidak boleh menampilkan transaksi sebagai berhasil.
+
+---
+
+# 9. MANAJEMEN MENU
+
+Buat modul menu dinamis.
+
+Owner atau user berizin dapat menambah, mengedit, mengarsipkan, dan menghapus menu sesuai aturan sistem.
+
+Data menu:
+
+- ID.
+- SKU atau kode menu.
+- Nama menu.
+- Kategori.
+- Deskripsi.
+- Foto.
+- Harga jual.
+- Harga modal.
+- Satuan.
+- Status aktif.
+- Ketersediaan.
+- Estimasi waktu produksi.
+- Catatan.
+
+Kategori awal:
+
+- Makanan Utama.
+- Ayam Bakar.
+- Ayam Goreng.
+- Lauk.
+- Sayur.
+- Sambal.
+- Minuman.
+- Nasi Box.
+- Paket Catering.
+- Paket Keluarga.
+- Menu Tambahan.
+- Custom Order.
+
+Kategori dapat ditambah dan diedit.
+
+## Fitur menu
+
+- Pencarian.
+- Filter.
+- Sortir.
+- Upload foto.
+- Ganti harga.
+- Duplikasi menu.
+- Aktif/nonaktif.
+- Pengaturan stok.
+- Menu musiman.
+- Paket menu.
+- Menu custom.
+- Pengaturan satuan.
+
+Jangan membuat menu contoh permanen.
+
+Owner dapat mengisi database menu sendiri setelah instalasi.
+
+## Riwayat harga
+
+Jika harga menu berubah, transaksi lama tetap menggunakan harga saat pesanan dibuat.
+
+Simpan snapshot nama menu dan harga di OrderItems.
+
+Jangan menghitung ulang pesanan lama menggunakan harga menu terbaru.
+
+---
+
+# 10. CUSTOMER MANAGEMENT / CRM
+
+Buat database pelanggan.
+
+Data pelanggan:
+
+- Customer ID.
+- Nama lengkap.
+- Nomor WhatsApp.
+- Alamat.
+- Kecamatan.
+- Kelurahan.
+- Kota.
+- Kode pos.
+- Patokan lokasi.
+- Catatan.
+- Tanggal pendaftaran.
+- Tanggal transaksi terakhir.
+- Total transaksi.
+- Total nilai pesanan.
+- Riwayat order.
+
+Fitur:
+
+- Tambah pelanggan.
+- Edit pelanggan.
+- Cari nama.
+- Cari nomor WhatsApp.
+- Filter.
+- Riwayat pesanan.
+- Tambah pelanggan dari form pesanan.
+- Statistik pelanggan.
+- Customer notes.
+- Pelanggan aktif.
+- Pelanggan baru.
+- Pelanggan loyal.
+- Export customer list sesuai izin.
+
+Nomor WhatsApp dapat digunakan sebagai salah satu mekanisme deteksi duplikasi.
+
+Jangan menghapus histori transaksi ketika data pelanggan diubah.
+
+---
+
+# 11. WHATSAPP INTEGRATION
+
+Gunakan nomor WhatsApp bisnis:
+
+082233767166
+
+Integrasikan tombol WhatsApp pada:
+
+- Detail pelanggan.
+- Detail order.
+- Nota.
+- Pembayaran.
+- Pengingat pesanan.
+- Pengingat DP.
+- Delivery.
+- Pickup.
+
+## Template pesan
+
+### Konfirmasi order
+
+Halo [Nama Pelanggan].
+
+Terima kasih telah memesan di Dapur Bumbu Jawa.
+
+Nomor pesanan: [Nomor Pesanan]
+
+Tanggal: [Tanggal]
+
+Jam: [Jam]
+
+Jenis pesanan: [Delivery/Pickup]
+
+Pesanan:
+
+[Daftar Menu]
+
+Total: Rp[Total]
+
+DP: Rp[DP]
+
+Sisa pembayaran: Rp[Sisa]
+
+Status: [Status Pesanan]
+
+Terima kasih.
+
+Dapur Bumbu Jawa
+
+Jl. Giok Raya EB.12 KBD, Gresik.
+
+WhatsApp: 082233767166
+
+### Pengingat pembayaran
+
+Halo [Nama Pelanggan].
+
+Kami ingin mengingatkan bahwa pesanan Anda dengan nomor [Nomor Pesanan] masih memiliki sisa pembayaran sebesar Rp[Sisa Pembayaran].
+
+Terima kasih.
+
+### Pengingat jadwal
+
+Halo [Nama Pelanggan].
+
+Pesanan Anda di Dapur Bumbu Jawa dijadwalkan pada:
+
+Tanggal: [Tanggal]
+
+Jam: [Jam]
+
+Jenis: [Delivery/Pickup]
+
+Nomor pesanan: [Nomor Pesanan]
+
+Terima kasih.
+
+Template pesan dapat diedit oleh owner.
+
+Gunakan WhatsApp Intent untuk membuka aplikasi WhatsApp dengan pesan yang telah disiapkan.
+
+Untuk pengiriman otomatis tanpa interaksi pengguna, implementasikan WhatsApp Business Platform API jika tersedia dan telah dikonfigurasi.
+
+Jangan mengklaim pesan terkirim otomatis jika sistem hanya membuka WhatsApp.
+
+---
+
+# 12. PAYMENT MANAGEMENT
+
+Buat sistem pembayaran terintegrasi.
+
+Metode:
+
+- Tunai.
+- Transfer Bank.
+- QRIS.
+- E-Wallet.
+- Metode custom.
+
+Fitur:
+
+- DP.
+- Pelunasan.
+- Pembayaran sebagian.
+- Multiple payment.
+- Refund.
+- Riwayat pembayaran.
+- Bukti pembayaran.
+- Catatan.
+- Kasir.
+- Timestamp.
+
+Setiap pembayaran memiliki ID unik.
+
+Simpan:
+
+- Payment ID.
+- Order ID.
+- Tanggal.
+- Nominal.
+- Metode.
+- Status.
+- User penerima.
+- Catatan.
+- Bukti transaksi opsional.
+
+Rumus:
+
+Total Tagihan = Subtotal - Diskon + Biaya Delivery + Pajak
+
+Sisa Pembayaran = Total Tagihan - Total Pembayaran Valid + Refund atau Adjustment sesuai aturan transaksi
+
+Implementasikan perhitungan berdasarkan ledger transaksi yang konsisten.
+
+Status:
+
+- Belum Dibayar.
+- DP.
+- Dibayar Sebagian.
+- Lunas.
+- Refund Sebagian.
+- Refund Penuh.
+
+Jangan menghapus transaksi pembayaran yang sudah tercatat.
+
+Koreksi harus menggunakan adjustment atau reversal dengan audit trail.
+
+---
+
+# 13. KITCHEN DISPLAY SYSTEM
+
+Buat halaman khusus dapur.
+
+Tampilkan:
+
+- Nomor pesanan.
+- Nama pelanggan.
+- Jadwal produksi.
+- Jam delivery/pickup.
+- Daftar menu.
+- Jumlah produksi.
+- Catatan dapur.
+- Status.
+- Prioritas.
+
+Gunakan tampilan kartu pesanan.
+
+Fitur:
+
+- Pesanan baru.
+- Pesanan dalam proses.
+- Pesanan siap.
+- Pesanan terlambat.
+- Filter tanggal.
+- Filter jam.
+- Filter prioritas.
+
+Staff dapur dapat mengubah status:
+
+- Menunggu Produksi.
+- Sedang Diproses.
+- Siap.
+
+Staff tidak dapat mengubah harga atau pembayaran tanpa permission.
+
+---
+
+# 14. DELIVERY MANAGEMENT
+
+Buat modul delivery.
+
+Fitur:
+
+- Daftar pesanan delivery.
+- Nama penerima.
+- Nomor WhatsApp.
+- Alamat.
+- Tanggal.
+- Jam.
+- Biaya.
+- Kurir.
+- Status.
+- Catatan.
+- Riwayat.
+
+Status:
+
+- Menunggu Pengiriman.
+- Siap Dikirim.
+- Dalam Pengiriman.
+- Terkirim.
+- Gagal Dikirim.
+- Dijadwalkan Ulang.
+
+Sediakan:
+
+- Assign kurir.
+- Buka alamat di Google Maps.
+- Buka WhatsApp pelanggan.
+- Tandai terkirim.
+- Catatan delivery.
+- Riwayat status.
+
+Jika integrasi Google Maps memerlukan API key, gunakan konfigurasi yang aman.
+
+Jangan mengklaim adanya GPS tracking real-time jika belum benar-benar diimplementasikan.
+
+---
+
+# 15. PICKUP MANAGEMENT
+
+Buat modul Pickup.
+
+Fitur:
+
+- Daftar pickup.
+- Jadwal pengambilan.
+- Nama pelanggan.
+- Nomor WhatsApp.
+- Nomor pesanan.
+- Daftar menu.
+- Status produksi.
+- Status pembayaran.
+
+Status:
+
+- Menunggu Produksi.
+- Sedang Diproses.
+- Siap Diambil.
+- Sudah Diambil.
+- Terlambat Diambil.
+
+Sediakan pengingat jika pesanan belum diambil sesuai jadwal.
+
+---
+
+# 16. CALENDAR DAN SCHEDULING
+
+Buat kalender operasional.
+
+Tampilan:
+
+- Harian.
+- Mingguan.
+- Bulanan.
+
+Tampilkan:
+
+- Pesanan.
+- Jam delivery.
+- Jam pickup.
+- Jadwal produksi.
+- Pesanan catering.
+- Pesanan prioritas.
+- Pesanan terlambat.
+
+Fitur:
+
+- Filter jenis order.
+- Filter status.
+- Filter staff.
+- Detail order.
+- Edit jadwal.
+- Peringatan bentrok.
+- Peringatan kapasitas produksi.
+
+Owner dapat mengatur jam operasional dan kapasitas produksi.
+
+---
+
+# 17. INVENTORY DAN STOCK MANAGEMENT
+
+Buat modul inventory yang dapat diaktifkan atau dinonaktifkan.
+
+Data:
+
+- Nama bahan.
+- Kategori.
+- Satuan.
+- Stok.
+- Minimum stok.
+- Harga modal.
+- Supplier.
+- Tanggal pembelian.
+- Expiration date jika relevan.
+
+Fitur:
+
+- Stok masuk.
+- Stok keluar.
+- Penyesuaian stok.
+- Stock opname.
+- Low stock alert.
+- Inventory report.
+- Purchase record.
+
+Jika menu dikaitkan dengan bahan baku, sistem dapat menghitung kebutuhan produksi melalui resep/BOM.
+
+Contoh:
+
+Menu Ayam Bakar membutuhkan:
+
+- Ayam.
+- Bumbu.
+- Beras.
+- Sambal.
+- Kemasan.
+
+Pengurangan stok otomatis hanya dilakukan jika resep dan aturan produksi telah dikonfigurasi.
+
+Jangan mengurangi stok berdasarkan asumsi yang tidak terdaftar.
+
+---
+
+# 18. EXPENSE MANAGEMENT
+
+Buat modul pengeluaran bisnis.
+
+Kategori:
+
+- Bahan baku.
+- Gas.
+- Listrik.
+- Air.
+- Kemasan.
+- Transportasi.
+- Gaji.
+- Sewa.
+- Perawatan.
+- Operasional.
+- Pengeluaran lainnya.
+
+Data:
+
+- Expense ID.
+- Tanggal.
+- Kategori.
+- Deskripsi.
+- Nominal.
+- Metode pembayaran.
+- User.
+- Bukti.
+- Catatan.
+
+Fitur:
+
+- Tambah pengeluaran.
+- Edit sesuai permission.
+- Persetujuan owner jika diperlukan.
+- Laporan pengeluaran.
+- Filter tanggal.
+- Filter kategori.
+- Export.
+
+---
+
+# 19. BUSINESS REPORTING
+
+Buat sistem laporan yang akurat.
+
+Periode:
+
+- Harian.
+- Mingguan.
+- Bulanan.
+- Tahunan.
+- Custom Date Range.
+
+## Laporan Penjualan
+
+- Total order.
+- Total item.
+- Total omzet.
+- Total diskon.
+- Total biaya delivery.
+- Total pembayaran.
+- Total piutang.
+- Total pembatalan.
+- Total refund.
+- Rata-rata transaksi.
+
+## Laporan Pembayaran
+
+- Tunai.
+- Transfer.
+- QRIS.
+- E-Wallet.
+- Pembayaran lainnya.
+- DP.
+- Pelunasan.
+- Piutang.
+
+## Laporan Produk
+
+- Menu terlaris.
+- Menu kurang laku.
+- Total quantity.
+- Total omzet per menu.
+- Omzet per kategori.
+- Tren produk.
+
+## Laporan Delivery dan Pickup
+
+- Jumlah delivery.
+- Jumlah pickup.
+- Omzet delivery.
+- Omzet pickup.
+- Biaya pengiriman.
+- Pesanan terlambat.
+- Pesanan gagal.
+
+## Laporan Pelanggan
+
+- Customer baru.
+- Customer berulang.
+- Jumlah transaksi.
+- Nilai transaksi.
+- Pelanggan loyal.
+- Pelanggan dengan omzet tertinggi.
+
+## Laporan Kasir
+
+- Transaksi per kasir.
+- Pembayaran per kasir.
+- Jumlah pesanan.
+- Pembatalan.
+- Refund.
+- Aktivitas.
+
+## Laporan Pengeluaran
+
+- Total biaya.
+- Biaya berdasarkan kategori.
+- Biaya harian.
+- Biaya bulanan.
+- Biaya tahunan.
+
+## Laporan Laba
+
+Hitung estimasi laba jika data biaya tersedia.
+
+Gross Profit = Pendapatan Penjualan - Harga Pokok Penjualan
+
+Net Profit = Gross Profit - Biaya Operasional
+
+Sistem harus membedakan:
+
+- Omzet.
+- Pendapatan.
+- Cash In.
+- Piutang.
+- Harga Pokok.
+- Gross Profit.
+- Operating Expense.
+- Net Profit.
+
+Jangan menyebut omzet sebagai laba.
+
+Sediakan laporan dengan opsi basis transaksi selesai atau basis transaksi yang telah dikonfirmasi sesuai konfigurasi.
+
+Laporan keuangan harus menggunakan aturan konsisten dan dapat diaudit.
+
+---
+
+# 20. EXPORT DAN PRINT
+
+Sediakan fitur:
+
+- PDF.
+- Excel XLSX.
+- CSV.
+- Print.
+- Share.
+
+Dokumen:
+
+- Nota.
+- Invoice.
+- Laporan penjualan.
+- Laporan pembayaran.
+- Laporan pelanggan.
+- Laporan menu.
+- Laporan pengeluaran.
+- Laporan laba.
+- Laporan transaksi kasir.
+
+Nota harus menampilkan identitas Dapur Bumbu Jawa.
+
+Format nota dapat disesuaikan:
+
+- A4.
+- Thermal 58 mm.
+- Thermal 80 mm.
+
+Untuk printer Bluetooth, Wi-Fi, dan USB, gunakan mekanisme Android yang sesuai perangkat.
+
+Jangan mengklaim semua printer pasti kompatibel tanpa pengujian.
+
+---
+
+# 21. LOGO DAN BRANDING
+
+Buat halaman Branding Settings.
+
+Fitur:
+
+- Upload logo.
+- Upload icon.
+- Upload cover.
+- Nama usaha.
+- Alamat.
+- Nomor WhatsApp.
+- Warna utama.
+- Warna sekunder.
+- Footer nota.
+- Template pesan.
+
+Gunakan placeholder jika logo belum tersedia.
+
+Pastikan logo dapat diganti tanpa mengubah source code atau database transaksi.
+
+---
+
+# 22. UI/UX DESIGN
+
+Gunakan desain premium dengan gaya modern iOS-inspired dan Material 3.
+
+Karakter:
+
+- Minimalis.
+- Bersih.
+- Elegan.
+- Profesional.
+- Responsif.
+- Mobile friendly.
+- Mudah digunakan kasir.
+- Mudah digunakan staff dapur.
+- Navigasi sederhana.
+
+Warna:
+
+- Background putih atau soft gray.
+- Accent warna brand.
+- Green untuk selesai.
+- Orange untuk proses.
+- Red untuk masalah.
+- Blue untuk informasi.
+
+Fitur:
+
+- Light Mode.
+- Dark Mode.
+- Responsive Layout.
+- Loading State.
+- Empty State.
+- Error State.
+- Snackbar.
+- Confirmation Dialog.
+- Form Validation.
+
+Gunakan animasi ringan.
+
+Jangan membuat UI yang terlalu padat.
+
+---
+
+# 23. DATABASE SCHEMA
+
+Buat database relasional yang normal dan terstruktur.
+
+Minimal tabel:
+
+## Users
+
+- id.
+- name.
+- email.
+- username.
+- password_auth_reference.
+- role_id.
+- is_active.
+- created_at.
+- updated_at.
+
+## Roles
+
+- id.
+- name.
+- description.
+- is_system_role.
+- created_at.
+
+## Permissions
+
+- id.
+- module.
+- action.
+- description.
+
+## RolePermissions
+
+- role_id.
+- permission_id.
+
+## Customers
+
+- id.
+- name.
+- whatsapp.
+- address.
+- city.
+- district.
+- postal_code.
+- notes.
+- created_at.
+- updated_at.
+
+## MenuCategories
+
+- id.
+- name.
+- description.
+- is_active.
+
+## Products
+
+- id.
+- sku.
+- name.
+- category_id.
+- description.
+- image_url.
+- selling_price.
+- cost_price.
+- unit.
+- is_active.
+- stock_tracking_enabled.
+- created_at.
+- updated_at.
+
+## Orders
+
+- id.
+- order_number.
+- customer_id.
+- order_type.
+- order_date.
+- scheduled_date.
+- scheduled_time.
+- subtotal.
+- discount.
+- delivery_fee.
+- tax.
+- total.
+- paid_amount.
+- remaining_amount.
+- payment_status.
+- order_status.
+- notes.
+- cashier_id.
+- created_at.
+- updated_at.
+
+## OrderItems
+
+- id.
+- order_id.
+- product_id.
+- product_name_snapshot.
+- unit_price_snapshot.
+- quantity.
+- subtotal.
+- notes.
+
+## DeliveryDetails
+
+- id.
+- order_id.
+- recipient_name.
+- whatsapp.
+- address.
+- delivery_fee.
+- courier_id.
+- delivery_status.
+- notes.
+
+## PickupDetails
+
+- id.
+- order_id.
+- pickup_name.
+- whatsapp.
+- scheduled_date.
+- scheduled_time.
+- pickup_status.
+
+## Payments
+
+- id.
+- order_id.
+- payment_method.
+- amount.
+- payment_type.
+- payment_status.
+- payment_date.
+- recorded_by.
+- reference_number.
+- notes.
+
+## Expenses
+
+- id.
+- category.
+- description.
+- amount.
+- expense_date.
+- payment_method.
+- recorded_by.
+- receipt_url.
+
+## Inventory
+
+- id.
+- ingredient_name.
+- category.
+- quantity.
+- unit.
+- minimum_stock.
+- cost_price.
+
+## StockMovements
+
+- id.
+- inventory_id.
+- movement_type.
+- quantity.
+- reference_id.
+- created_at.
+- created_by.
+
+## OrderStatusHistory
+
+- id.
+- order_id.
+- old_status.
+- new_status.
+- changed_by.
+- changed_at.
+- notes.
+
+## BusinessSettings
+
+- id.
+- business_name.
+- address.
+- whatsapp.
+- logo_url.
+- currency.
+- timezone.
+- settings_json.
+
+## AuditLogs
+
+- id.
+- user_id.
+- action.
+- module.
+- entity_id.
+- timestamp.
+- metadata.
+
+## BackupHistory
+
+- id.
+- backup_date.
+- backup_type.
+- backup_location.
+- status.
+- created_by.
+
+Tambahkan index yang sesuai.
+
+Gunakan foreign key.
+
+Terapkan migration.
+
+Jangan menghapus transaksi historis saat data master diubah.
+
+---
+
+# 24. OFFLINE DAN MULTI DEVICE
+
+Aplikasi harus tetap berfungsi saat internet tidak tersedia.
+
+Gunakan Room sebagai database lokal.
+
+Fitur:
+
+- Membuat order offline.
+- Menyimpan pelanggan offline.
+- Mengakses menu offline.
+- Menyimpan perubahan status.
+- Menyimpan transaksi pembayaran lokal.
+- Sinkronisasi otomatis.
+- Retry.
+- Conflict handling.
+- Sync queue.
+
+Setiap transaksi harus memiliki UUID unik.
+
+Saat sinkronisasi, server wajib mendeteksi transaksi yang sudah pernah diterima agar tidak terjadi duplikasi.
+
+Untuk multi-device:
+
+- Owner dapat menggunakan perangkat utama.
+- Kasir menggunakan perangkat kasir.
+- Staff dapur menggunakan perangkat dapur.
+- Kurir menggunakan perangkat delivery.
+
+Semua perangkat harus dapat mengakses data sesuai permission.
+
+Terapkan aturan konflik yang jelas untuk data yang diedit secara bersamaan.
+
+Untuk transaksi keuangan, jangan menggunakan mekanisme last-write-wins yang dapat menghilangkan pembayaran.
+
+---
+
+# 25. BACKUP DAN RESTORE
+
+Buat modul backup.
+
+Fitur:
+
+- Backup manual.
+- Backup otomatis.
+- Backup database.
+- Backup konfigurasi.
+- Backup data menu.
+- Backup pelanggan.
+- Backup pesanan.
+- Backup pembayaran.
+- Backup pengeluaran.
+- Restore.
+- Export backup.
+- Backup cloud.
+
+Backup harus mencakup data relasional yang diperlukan untuk memulihkan aplikasi.
+
+Jangan hanya menyimpan file JSON tanpa validasi dan strategi pemulihan.
+
+Untuk backup cloud, gunakan autentikasi dan kontrol akses.
+
+Lakukan validasi sebelum restore.
+
+Tampilkan peringatan jika restore akan mengganti data yang ada.
+
+Sediakan opsi:
+
+- Restore seluruh database.
+- Restore berdasarkan backup.
+- Import data tertentu jika didukung.
+
+---
+
+# 26. SECURITY
+
+Implementasikan:
+
+- Secure Authentication.
+- Password Hashing.
+- HTTPS.
+- Secure Token Storage.
+- Android Keystore.
+- RBAC.
+- Server-side Validation.
+- Audit Logging.
+- Database Protection.
+- Input Validation.
+- SQL Injection Protection.
+- Secure Backup.
+- Session Expiration.
+- User Deactivation.
+- Permission Validation.
+- Data Isolation.
+
+Jangan menyimpan password plaintext.
+
+Jangan menaruh API secret dalam source code Android.
+
+Jangan mengandalkan role yang dikirim oleh aplikasi sebagai satu-satunya mekanisme otorisasi.
+
+Semua tindakan sensitif harus diverifikasi oleh backend.
+
+---
+
+# 27. TESTING
+
+Buat testing untuk seluruh modul.
+
+## Authentication
+
+- Login benar.
+- Login salah.
+- User nonaktif.
+- Logout.
+- Session expired.
+
+## Orders
+
+- Membuat order.
+- Edit order.
+- Delivery.
+- Pickup.
+- Scheduled order.
+- Diskon.
+- Quantity.
+- Order cancel.
+- Order complete.
+
+## Payments
+
+- DP.
+- Pelunasan.
+- Multiple payments.
+- Refund.
+- Payment duplicate prevention.
+- Calculation validation.
+
+## Reports
+
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+- Custom range.
+- Revenue.
+- Payment.
+- Expense.
+- Profit.
+
+## RBAC
+
+- Owner.
+- Admin.
+- Kasir.
+- Staff.
+- Kurir.
+- Finance.
+- Custom Role.
+
+Pastikan user tidak dapat mengakses data tanpa permission.
+
+## Offline
+
+- Create order.
+- Save customer.
+- Update status.
+- Sync.
+- Conflict resolution.
+- Duplicate prevention.
+
+## Backup
+
+- Create backup.
+- Restore.
+- Validate integrity.
+- Test recovery.
+
+Semua fitur harus diuji pada perangkat Android nyata atau emulator.
+
+---
+
+# 28. OUTPUT WAJIB
+
+Hasil akhir harus mencakup:
+
+1. Full Kotlin Source Code.
+2. Android Studio Project.
+3. Gradle Configuration.
+4. UI/UX Implementation.
+5. Database Schema.
+6. Database Migration.
+7. Repository Layer.
+8. ViewModel.
+9. Use Cases.
+10. Authentication.
+11. RBAC.
+12. Order Management.
+13. POS.
+14. Customer CRM.
+15. Menu Management.
+16. Payment Management.
+17. Kitchen Display.
+18. Delivery Management.
+19. Pickup Management.
+20. Scheduling.
+21. Reporting.
+22. Expense Management.
+23. Inventory.
+24. Backup and Restore.
+25. Cloud Synchronization.
+26. API Backend.
+27. Security Configuration.
+28. Unit Tests.
+29. Integration Tests.
+30. README.
+31. API Documentation.
+32. Database Documentation.
+33. User Manual.
+34. APK Debug.
+35. APK Release Build Instructions.
+
+---
+
+# 29. BUILD DAN DEPLOYMENT
+
+Pastikan:
+
+- Project dapat dibuka di Android Studio.
+- Gradle Sync berhasil.
+- Tidak ada missing dependency.
+- Tidak ada unresolved reference.
+- Tidak ada fungsi kosong.
+- Tidak ada pseudocode.
+- Tidak ada implementasi dummy untuk fitur inti.
+- Tidak ada error compile.
+- Tidak ada fatal runtime error.
+- Database dapat digunakan.
+- Semua halaman dapat dinavigasi.
+- Semua tombol berfungsi.
+- Authentication berjalan.
+- RBAC berjalan.
+- Pesanan dapat dibuat.
+- Pembayaran dapat dicatat.
+- Laporan dapat dihitung.
+- Backup dan restore dapat diuji.
+
+Build APK Debug.
+
+Build APK Release dengan konfigurasi signing yang benar.
+
+Jangan membagikan signing key atau password ke dalam source code publik.
+
+Berikan panduan:
+
+- Instalasi.
+- Build.
+- Konfigurasi backend.
+- Konfigurasi database.
+- Konfigurasi WhatsApp.
+- Konfigurasi printer.
+- Konfigurasi cloud.
+- Deployment.
+- Backup.
+- Update aplikasi.
+
+---
+
+# 30. IMPLEMENTATION STRATEGY
+
+Kerjakan proyek dalam fase berikut.
+
+## FASE 1 – FOUNDATION
+
+- Setup project.
+- Arsitektur.
+- Database.
+- Authentication.
+- RBAC.
+- Dashboard dasar.
+- Business settings.
+
+## FASE 2 – CORE OPERATIONS
+
+- Menu management.
+- Customer management.
+- Order management.
+- POS.
+- Delivery.
+- Pickup.
+- Scheduling.
+
+## FASE 3 – FINANCIAL OPERATIONS
+
+- Payment.
+- DP.
+- Pelunasan.
+- Piutang.
+- Expense.
+- Financial report.
+
+## FASE 4 – BUSINESS MANAGEMENT
+
+- Kitchen Display.
+- Inventory.
+- Staff management.
+- Audit log.
+- Calendar.
+- Customer analytics.
+
+## FASE 5 – ADVANCED SYSTEM
+
+- Cloud sync.
+- Multi-device.
+- Offline mode.
+- Backup.
+- Restore.
+- WhatsApp integration.
+- PDF.
+- Excel.
+- Printer support.
+
+## FASE 6 – QUALITY AND RELEASE
+
+- Testing.
+- Bug fixing.
+- Performance optimization.
+- Security validation.
+- APK build.
+- Documentation.
+
+Setiap fase harus menghasilkan implementasi yang nyata dan dapat dikompilasi.
+
+Jangan membuat seluruh aplikasi dalam satu file Kotlin yang tidak terstruktur.
+
+Jangan mengurangi fitur hanya agar aplikasi cepat selesai.
+
+---
+
+# 31. FINAL EXECUTION INSTRUCTION
+
+Mulai bangun aplikasi DAPUR BUMBU JAWA ORDER MANAGEMENT SYSTEM berdasarkan spesifikasi ini.
+
+Sebelum menulis kode:
+
+1. Buat arsitektur sistem.
+2. Buat struktur project.
+3. Buat database schema.
+4. Buat ERD.
+5. Buat daftar modul.
+6. Buat navigasi.
+7. Buat sistem authentication.
+8. Buat role dan permission.
+9. Tentukan API.
+10. Tentukan strategi offline dan sync.
+
+Setelah itu implementasikan seluruh modul secara berurutan.
+
+Jangan hanya memberikan penjelasan atau contoh kode.
+
+Hasilkan source code lengkap untuk seluruh file yang dibutuhkan.
+
+Jika bekerja dalam lingkungan coding agent, gunakan filesystem dan terminal untuk membuat project secara langsung, menjalankan Gradle, memperbaiki error, menjalankan testing, dan membangun APK.
+
+Jika suatu integrasi memerlukan API key, akun cloud, kredensial, atau konfigurasi perangkat yang belum tersedia, buat implementasi yang siap dikonfigurasi dan jelaskan langkah aktivasi. Jangan mengarang kredensial atau mengklaim integrasi sudah aktif.
+
+Jangan menyatakan aplikasi selesai sebelum build dan testing yang tersedia benar-benar berhasil.
+
+Tujuan akhir:
+
+**DAPUR BUMBU JAWA memiliki aplikasi Android Native yang dapat digunakan untuk mengelola seluruh pesanan, pelanggan, menu, delivery, pickup, kasir, pembayaran, jadwal, staff, laporan bisnis, dan operasional usaha dalam satu sistem yang modern, aman, akurat, dan mudah dikembangkan.**

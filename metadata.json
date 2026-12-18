@@ -1,0 +1,6 @@
+{
+  "name": "Dapur Bumbu Jawa",
+  "description": "Sistem manajemen pesanan, POS kasir, dapur, delivery, pembayaran, inventory, dan laporan bisnis untuk Dapur Bumbu Jawa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
